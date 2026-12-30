@@ -1,51 +1,77 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>moche.hub — All your moche</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>moche.hub — ALL YOUR MOCHE IN ONE MOCHMOCHPUCH</title>
 <style>
-:root{--bg:#09070e;--panel:#15101e;--panel2:#20162d;--purple:#a855f7;--pink:#d946ef;--muted:#a99bb8;--line:#30223f}
-*{box-sizing:border-box}body{margin:0;background:#0d0b10;color:#f4f1f7;font:14px/1.55 Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0d0b10;border-bottom:1px solid #27212d}
-.nav{max-width:1180px;margin:auto;padding:15px 22px;display:flex;align-items:center;gap:18px}.logo{font-size:23px;font-weight:800;letter-spacing:-.8px;color:#fff;text-decoration:none;white-space:nowrap}.logo span{color:#a56be8}
-.search{flex:1;display:flex;background:#17141b;border:1px solid #332b3a;border-radius:8px;overflow:hidden}.search input{width:100%;padding:12px 14px;background:none;border:0;outline:0;color:white;font-size:15px}.search button,.primary{border:0;background:#8b55c5;color:white;font-weight:650;padding:0 18px;cursor:pointer}
-.pill{border:1px solid #403449;border-radius:7px;padding:8px 13px;color:#ddd0e9;text-decoration:none;font-size:13px;white-space:nowrap}
-main{max-width:1180px;margin:auto;padding:30px 22px 70px}.hero{padding:30px 0 27px;border:0;border-bottom:1px solid #29232f;border-radius:0;background:transparent;box-shadow:none}
-.eyebrow{color:#b88bdc;text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:700}.hero h1{font-size:clamp(29px,4.5vw,46px);line-height:1.08;letter-spacing:-1.5px;margin:9px 0 12px}.hero h1 em{font-style:normal;color:#b784e8}.hero p{color:#a99eaf;max-width:650px;margin:0}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:28px 0 16px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:21px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter,.outline{border:1px solid #332b3a;background:#17141b;color:#c9c0d0;padding:8px 13px;border-radius:7px;cursor:pointer}.filter.active{background:#39244b;border-color:#77519a;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:#151219;border:1px solid #29232f;border-radius:9px;overflow:hidden;transition:border-color .15s}.card:hover{border-color:#70518b}.player{width:100%;aspect-ratio:16/9;background:#211a29;display:grid;place-items:center}.player iframe{width:100%;height:100%;border:0}.placeholder{color:#cbbbd8;text-align:center;padding:20px}.placeholder strong{display:block;font-size:18px;color:#b784e8}.info{padding:14px}.info h3{margin:0 0 7px;font-size:15px}.meta{color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:8px}.source{margin-top:11px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:#b9a7c8;overflow-wrap:anywhere}.source a{color:#d8b4fe;text-decoration:none}.card-actions{display:flex;gap:8px;margin-top:12px}.card-actions button{font-size:12px;padding:7px 10px}
-.empty{display:none;padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.note,.panel{margin-top:24px;padding:17px 18px;background:#151219;border:1px solid #29232f;border-radius:9px;color:#b9a9c7;font-size:12px}
-.panel h2{font-size:18px;color:#fff;margin:0 0 6px}.panel p{margin:0 0 14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{color:#d8b4fe;font-size:12px}.field input,.field select{background:#0b0811;border:1px solid #49315e;border-radius:8px;color:white;padding:11px;min-width:0}.wide{grid-column:1/-1}.formbuttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.formbuttons button{padding:10px 14px;border-radius:9px}.status{margin-top:10px;color:#d8b4fe;min-height:18px}
-footer{max-width:1180px;margin:auto;padding:0 22px 30px;color:#80728d;font-size:12px}
-.modal{position:fixed;inset:0;background:#050309f2;z-index:20;display:grid;place-items:center;padding:20px}.modalbox{max-width:440px;width:100%;padding:28px;border-radius:12px;background:#17141b;border:1px solid #493653;box-shadow:0 20px 60px #000}.modal h2{margin:0 0 8px}.modal p{color:#c3b4d2}.modal-actions{display:flex;gap:10px;margin-top:20px}.modal button{padding:12px 16px;border-radius:9px}.secondary{background:transparent;border:1px solid #604276;color:#e9d5ff;cursor:pointer}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pill{display:none}}@media(max-width:560px){.grid{grid-template-columns:1fr}.nav{flex-wrap:wrap}.search{order:3;flex-basis:100%}.hero{padding:24px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
-</style></head>
+:root{--bg:#09070d;--panel:#15101d;--panel2:#1d1528;--purple:#a855f7;--pink:#d946ef;--text:#f7f2fb;--muted:#a99bb5;--line:#30223d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0d0912ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1180px;margin:auto;padding:16px 20px}.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo b{color:var(--purple)}
+.tag{font-size:11px;color:var(--muted);letter-spacing:.08em}
+.search{display:flex;flex:1;min-width:220px;gap:8px}.search input{flex:1}
+input,select,button{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#100c16;color:var(--text);font:inherit}
+button{cursor:pointer;background:var(--purple);border-color:var(--purple);font-weight:700}button.secondary{background:var(--panel2);border-color:var(--line)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav button{background:transparent;border-color:var(--line);color:var(--muted)}nav button.active{background:var(--panel2);border-color:var(--purple);color:white}
+main{max-width:1180px;margin:auto;padding:24px 20px}.hero{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,#1b1027,#100c16 65%);margin-bottom:20px}
+h1{font-size:clamp(23px,4vw,36px);margin:0 0 5px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.thumb{aspect-ratio:16/9;background:#21152d;display:grid;place-items:center;color:#c9a8e8;font-size:30px}
+.cardbody{padding:13px}.card h3{margin:0 0 5px;font-size:15px}.meta{font-size:12px;color:var(--muted)}
+a{color:#d8b4fe}.playerbox{background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:18px 0}
+.playerbox iframe,.playerbox video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.playerhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:13px 15px;background:var(--panel)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.note{color:var(--muted);font-size:13px}.provider{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.provider:last-child{border:0}
+.hidden{display:none!important}.empty{padding:32px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+footer{padding:30px 20px;color:var(--muted);text-align:center;font-size:12px}
+#age{position:fixed;inset:0;background:#050307f5;z-index:10;display:grid;place-items:center;padding:20px}#age .box{max-width:440px;background:var(--panel);border:1px solid var(--purple);border-radius:16px;padding:25px;text-align:center}
+</style>
+</head>
 <body>
-<header><div class="nav"><a class="logo" href="#">moche<span>.</span>hub</a><div class="search"><input id="search" type="search" placeholder="Videos, Kategorien oder Quellen suchen …" aria-label="Suche"><button id="searchBtn">Suchen</button></div><a class="pill" href="#videos">Entdecken</a></div></header>
+<div id="age"><div class="box"><div class="logo">moche<b>.hub</b></div><h2>Nur für Erwachsene (18+)</h2><p class="note">Diese Seite ist für Erwachsene bestimmt. Mit „Ich bin 18+“ bestätigst du, dass du mindestens 18 Jahre alt bist. Dies ist nur eine einfache Bestätigung und keine rechtssichere Altersprüfung.</p><button id="enter">Ich bin 18+</button> <button class="secondary" id="leave">Verlassen</button></div></div>
+<header><div class="wrap"><div class="top"><div><div class="logo">moche<b>.hub</b></div><div class="tag">ALL YOUR MOCHE IN ONE MOCHMOCHPUCH</div></div><div class="search"><input id="q" placeholder="Videos suchen …"><button id="searchBtn">Suchen</button></div></div>
+<nav><button class="active" data-filter="all">Alle</button><button data-filter="trending">Trending</button><button data-filter="new">Neu</button><button data-filter="favorites">Favoriten</button><button data-filter="providers">Anbieter</button></nav></div></header>
 <main>
-<section class="hero"><div class="eyebrow">18+ · Deine Video-Übersicht</div><h1>ALL YOUR MOCHE<br><em>IN ONE MOCHMOCHPUCH.</em></h1><p>Eine unabhängige Video-Übersicht mit Suche, Kategorien, Favoriten und Quellenlinks. Eingebettete Videos bleiben beim jeweiligen Anbieter.</p></section>
-<div class="toolbar" id="videos"><h2>Videos entdecken</h2><div class="filters"><button class="filter active" data-filter="Alle">Alle</button><button class="filter" data-filter="Trending">Trending</button><button class="filter" data-filter="Neu">Neu</button><button class="filter" data-filter="Favoriten">♥ Favoriten</button></div></div>
-<section class="grid" id="grid"></section><div class="empty" id="empty">Keine passenden Videos gefunden.</div>
-<section class="panel"><h2>Video hinzufügen</h2><p>Füge einen offiziellen Embed-Link eines Anbieters ein, den du verwenden darfst. Es werden keine Videos heruntergeladen oder kopiert. Bei nicht unterstützten Embeds bleibt der Original-Link als Quelle sichtbar.</p>
-<div class="formgrid">
-<div class="field"><label for="title">Videotitel</label><input id="title" maxlength="100" placeholder="Titel"></div>
-<div class="field"><label for="category">Kategorie</label><select id="category"><option>Neu</option><option>Trending</option><option>Creator</option><option>Sonstiges</option></select></div>
-<div class="field wide"><label for="embed">Offizielle Embed-URL (optional)</label><input id="embed" type="url" placeholder="https://…"></div>
-<div class="field wide"><label for="source">Original-Quellen-URL (erforderlich)</label><input id="source" type="url" placeholder="https://…"></div>
-</div><div class="formbuttons"><button class="primary" id="add">Video eintragen</button><button class="outline" id="clear">Alle lokalen Einträge löschen</button></div><div class="status" id="status" aria-live="polite"></div></section>
-<div class="note"><strong>Automatische Updates:</strong> Dafür wird ein offizieller API-/Feed-Zugang der jeweiligen Plattform benötigt. Diese statische Website kann ohne solche Zugangsdaten keine Anbieter durchsuchen oder neue Videos automatisch importieren. Verwende nur Inhalte, deren Einbettung erlaubt ist, und prüfe Alter, Einwilligung und Rechte der Beteiligten.</div>
-</main><footer>moche.hub · unabhängige Demo · Inhalte werden von externen Anbietern geladen · 18+</footer>
-<div class="modal" id="ageGate"><div class="modalbox"><div class="eyebrow">Altersbeschränkter Bereich</div><h2>Du bist mindestens 18?</h2><p>Mit „Ja“ bestätigst du, dass du mindestens 18 Jahre alt bist. Diese einfache Abfrage ist keine rechtssichere Altersverifikation.</p><div class="modal-actions"><button class="primary" id="yes">Ja, ich bin 18+</button><button class="secondary" id="no">Nein</button></div></div></div>
+<section class="hero"><h1>Dein Video-Hub. In lila.</h1><p>Videos werden hier direkt abgespielt, wenn der jeweilige Anbieter externe Einbettung erlaubt.</p></section>
+<section id="watch" class="hidden"><div class="playerhead"><strong id="playingTitle">Video</strong><button class="secondary" id="closePlayer">Player schließen</button></div><div class="playerbox" id="player"></div><div class="note" id="playingSource"></div></section>
+<section id="videos"><h2>Videos</h2><div class="grid" id="grid"></div><div class="empty hidden" id="empty">Noch keine abspielbaren Videos vorhanden. Füge einen erlaubten Embed-Link hinzu.</div></section>
+<section class="panel" id="add"><h2>Video hinzufügen</h2><p class="note">Füge einen offiziellen Embed-Link oder eine direkte Videodatei ein, die du verwenden darfst. Normale Suchseiten-URLs funktionieren nicht als Player.</p>
+<div class="formgrid"><input id="title" placeholder="Videotitel"><select id="category"><option>Sonstiges</option><option>Trending</option><option>Neu</option><option>Animation</option><option>Andere</option></select><select id="provider"><option>Eigene Quelle</option><option>Pornhub</option><option>xHamster</option><option>Rule34</option><option>Andere</option></select><input id="embed" placeholder="Embed-URL oder direkte MP4/WebM-URL"><input id="source" placeholder="Original-Quellseite (https://…)"></div>
+<p style="margin-bottom:0"><button id="addBtn">Video speichern</button></p><p class="note">Einbettungen können vom Anbieter blockiert sein. Verwende nur legale Inhalte mit nachweisbarer Zustimmung und ausschließlich erwachsene Darsteller. Keine nicht-einvernehmlichen oder illegalen Inhalte.</p></section>
+<section class="panel hidden" id="providers"><h2>Anbieter</h2>
+<div class="provider"><div><b>Pornhub</b><div class="note">Wiedergabe nur über erlaubte offizielle Einbettungen</div></div><a href="https://www.pornhub.com/" target="_blank" rel="noopener">Website öffnen ↗</a></div>
+<div class="provider"><div><b>xHamster</b><div class="note">Wiedergabe nur über erlaubte offizielle Einbettungen</div></div><a href="https://xhamster.com/" target="_blank" rel="noopener">Website öffnen ↗</a></div>
+<div class="provider"><div><b>Rule34</b><div class="note">Nur legale Inhalte mit eindeutig erwachsenen Figuren/Darstellern</div></div><a href="https://rule34.xxx/" target="_blank" rel="noopener">Website öffnen ↗</a></div>
+<p class="note">Automatische Importe sind noch nicht aktiv: Dafür braucht jeder Anbieter eine nutzbare offizielle API, einen Feed oder eine ausdrücklich erlaubte Einbettungsfunktion. Diese Seite umgeht keine Anbieter-Sperren.</p></section>
+</main><footer>moche.hub · Demo-Frontend · Keine Videos werden ohne gültige Quellen automatisch geladen.</footer>
 <script>
-const KEY='mochehub-videos-v1', FAV='mochehub-favs-v1';
-let videos=JSON.parse(localStorage.getItem(KEY)||'[]'),favs=JSON.parse(localStorage.getItem(FAV)||'[]'),active='Alle';
+const KEY='mochehub_videos_v2', FAV='mochehub_favs_v2';
+let videos=JSON.parse(localStorage.getItem(KEY)||'[]'), favs=JSON.parse(localStorage.getItem(FAV)||'[]'), filter='all';
 const $=id=>document.getElementById(id);
-function safeUrl(raw){try{let u=new URL(raw);return u.protocol==='https:'?u:null}catch{return null}}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function save(){localStorage.setItem(KEY,JSON.stringify(videos));localStorage.setItem(FAV,JSON.stringify(favs))}
-function render(){let q=$('search').value.toLowerCase().trim(),list=videos.filter(v=>(active==='Alle'||(active==='Favoriten'?favs.includes(v.id):v.category===active))&&(`${v.title} ${v.category} ${v.source}`).toLowerCase().includes(q));$('grid').innerHTML=list.map(v=>`<article class="card"><div class="player">${v.embed?`<iframe src="${esc(v.embed)}" title="${esc(v.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"></iframe>`:`<div class="placeholder"><strong>▶</strong>Externes Video<br><small>Beim Anbieter ansehen</small></div>`}</div><div class="info"><h3>${esc(v.title)}</h3><div class="meta"><span>${esc(v.category)}</span><span>${new Date(v.created).toLocaleDateString('de-DE')}</span></div><div class="source">Quelle: <a href="${esc(v.source)}" target="_blank" rel="noopener noreferrer">${esc(new URL(v.source).hostname)}</a></div><div class="card-actions"><button class="outline" data-fav="${v.id}">${favs.includes(v.id)?'♥ Gespeichert':'♡ Favorit'}</button><a class="outline" href="${esc(v.source)}" target="_blank" rel="noopener noreferrer">Original öffnen ↗</a></div></div></article>`).join('');$('empty').style.display=list.length?'none':'block';document.querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{let id=b.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();render()})}
-$('add').onclick=()=>{let title=$('title').value.trim(),source=safeUrl($('source').value.trim()),embedRaw=$('embed').value.trim(),embed=embedRaw?safeUrl(embedRaw):null;if(!title||!source){$('status').textContent='Bitte Titel und gültige HTTPS-Quellen-URL eintragen.';return}if(embedRaw&&!embed){$('status').textContent='Die Embed-URL muss eine gültige HTTPS-Adresse sein.';return}videos.unshift({id:crypto.randomUUID(),title,category:$('category').value,source:source.href,embed:embed?embed.href:'',created:Date.now()});save();$('title').value='';$('source').value='';$('embed').value='';$('status').textContent='Eintrag lokal gespeichert.';active='Alle';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter==='Alle'));render()};
-$('clear').onclick=()=>{if(confirm('Alle lokal gespeicherten Videoeinträge wirklich löschen?')){videos=[];favs=[];save();render();$('status').textContent='Lokale Einträge gelöscht.'}};
-$('search').addEventListener('input',render);$('searchBtn').onclick=render;document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{active=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('yes').onclick=()=>$('ageGate').remove();$('no').onclick=()=>{$('ageGate').innerHTML='<div class="modalbox"><h2>Zugang nicht möglich</h2><p>Diese Demo ist ausschließlich für Erwachsene bestimmt.</p></div>'};render();
+function safeUrl(s){try{let u=new URL(s);return ['https:'].includes(u.protocol)}catch{return false}}
+function render(){
+ let q=$('q').value.toLowerCase(), list=videos.filter(v=>(v.title+' '+v.category+' '+v.provider).toLowerCase().includes(q));
+ if(filter==='trending')list=list.filter(v=>v.category==='Trending'); if(filter==='new')list=list.filter(v=>v.category==='Neu'); if(filter==='favorites')list=list.filter(v=>favs.includes(v.id));
+ $('grid').innerHTML=''; $('empty').classList.toggle('hidden',list.length>0);
+ list.forEach(v=>{let c=document.createElement('article');c.className='card';c.innerHTML=`<div class="thumb">▶</div><div class="cardbody"><h3></h3><div class="meta"></div><p><button class="play">Abspielen</button> <button class="secondary fav">${favs.includes(v.id)?'♥':'♡'}</button></p><div class="meta"><a target="_blank" rel="noopener">Originalquelle ↗</a></div></div>`;
+ c.querySelector('h3').textContent=v.title;c.querySelector('.meta').textContent=v.provider+' · '+v.category;c.querySelector('a').href=v.source;
+ c.querySelector('.play').onclick=()=>play(v);c.querySelector('.fav').onclick=()=>{favs=favs.includes(v.id)?favs.filter(x=>x!==v.id):[...favs,v.id];save();render()};$('grid').append(c)});
+}
+function play(v){$('watch').classList.remove('hidden');$('playingTitle').textContent=v.title;$('playingSource').innerHTML='Originalquelle: <a target="_blank" rel="noopener" href="'+v.source+'">Anbieter öffnen ↗</a>';let p=$('player');p.innerHTML='';
+ let u=document.createElement('video');u.controls=true;u.playsInline=true;u.src=v.embed;
+ if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(v.embed)){p.append(u)}else{let f=document.createElement('iframe');f.src=v.embed;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';p.append(f)}
+ $('watch').scrollIntoView({behavior:'smooth'});
+}
+$('addBtn').onclick=()=>{let title=$('title').value.trim(),embed=$('embed').value.trim(),source=$('source').value.trim();if(!title||!safeUrl(embed)||!safeUrl(source)){alert('Bitte Titel und gültige HTTPS-Embed- sowie Quell-URL eingeben.');return}
+ videos.unshift({id:Date.now(),title,embed,source,provider:$('provider').value,category:$('category').value});save();$('title').value='';$('embed').value='';$('source').value='';filter='all';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));render();alert('Video gespeichert. Ob es abspielbar ist, hängt von der Quelle ab.')};
+$('searchBtn').onclick=render;$('q').oninput=render;$('closePlayer').onclick=()=>{$('watch').classList.add('hidden');$('player').innerHTML=''};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));$('providers').classList.toggle('hidden',filter!=='providers');$('videos').classList.toggle('hidden',filter==='providers');$('add').classList.toggle('hidden',filter==='providers');if(filter!=='providers')render()});
+$('enter').onclick=()=>{$('age').classList.add('hidden');localStorage.setItem('moche_age_ok','1')};$('leave').onclick=()=>{document.body.innerHTML='<main><h2>Zugriff beendet.</h2></main>'};if(localStorage.getItem('moche_age_ok')==='1')$('age').classList.add('hidden');
+render();
 </script></body></html>
