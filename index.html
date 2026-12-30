@@ -34,14 +34,14 @@ footer{padding:30px 20px;color:var(--muted);text-align:center;font-size:12px}
 </head>
 <body>
 <div id="age"><div class="box"><div class="logo">moche<b>.hub</b></div><h2>Nur für Erwachsene (18+)</h2><p class="note">Diese Seite ist für Erwachsene bestimmt. Mit „Ich bin 18+“ bestätigst du, dass du mindestens 18 Jahre alt bist. Dies ist nur eine einfache Bestätigung und keine rechtssichere Altersprüfung.</p><button id="enter">Ich bin 18+</button> <button class="secondary" id="leave">Verlassen</button></div></div>
-<header><div class="wrap"><div class="top"><div><div class="logo">moche<b>.hub</b></div><div class="tag">ALL YOUR MOCHE IN ONE MOCHMOCHPUCH</div></div><div class="search"><input id="q" placeholder="Videos suchen …"><button id="searchBtn">Suchen</button></div></div>
+<header><div class="wrap"><div class="top"><div><div class="logo">moche<b>.hub</b></div><div class="tag">ALL YOUR MOCHE IN ONE MOCHMOCHPUCH</div></div><div class="search"><input id="q" placeholder="Video-Tags suchen (z. B. webm, mp4) …"><button id="searchBtn">Suchen</button></div></div>
 <nav><button class="active" data-filter="all">Alle</button><button data-filter="trending">Trending</button><button data-filter="new">Neu</button><button data-filter="favorites">Favoriten</button><button data-filter="providers">Anbieter</button></nav></div></header>
 <main>
 <section class="hero"><h1>Dein Video-Hub. In lila.</h1><p>Videos werden hier direkt abgespielt, wenn der jeweilige Anbieter externe Einbettung erlaubt.</p></section>
 <section id="watch" class="hidden"><div class="playerhead"><strong id="playingTitle">Video</strong><button class="secondary" id="closePlayer">Player schließen</button></div><div class="playerbox" id="player"></div><div class="note" id="playingSource"></div></section>
 <section id="videos"><h2>Videos</h2><p class="note" id="apiStatus">Rule34-Videos werden geladen …</p><div class="grid" id="grid"></div><div class="empty hidden" id="empty">Noch keine abspielbaren Videos gefunden. Die API kann erreichbar sein, aber keine direkten MP4/WebM-Dateien liefern.</div></section>
 <section class="panel" id="add"><h2>Video hinzufügen</h2><p class="note">Füge einen offiziellen Embed-Link oder eine direkte Videodatei ein, die du verwenden darfst. Normale Suchseiten-URLs funktionieren nicht als Player.</p>
-<div class="formgrid"><input id="title" placeholder="Videotitel"><select id="category"><option>Sonstiges</option><option>Trending</option><option>Neu</option><option>Animation</option><option>Andere</option></select><select id="provider"><option>Eigene Quelle</option><option>Pornhub</option><option>xHamster</option><option>Rule34</option><option>Andere</option></select><input id="embed" placeholder="Embed-URL oder direkte MP4/WebM-URL"><input id="source" placeholder="Original-Quellseite (https://…)"></div>
+<div class="formgrid"><input id="title" placeholder="Videotitel"><select id="category"><option>Sonstiges</option><option>Trending</option><option>Neu</option><option>Animation</option><option>Andere</option></select><select id="provider"><option>Eigene Quelle</option><option>Pornhub</option><option>xHamster</option><option>Rule34</option><option>Andere</option></select><input id="embed" placeholder="Direkte MP4/WebM/OGG-URL"><input id="source" placeholder="Original-Quellseite (https://…)"></div>
 <p style="margin-bottom:0"><button id="addBtn">Video speichern</button></p><p class="note">Einbettungen können vom Anbieter blockiert sein. Verwende nur legale Inhalte mit nachweisbarer Zustimmung und ausschließlich erwachsene Darsteller. Keine nicht-einvernehmlichen oder illegalen Inhalte.</p></section>
 <section class="panel hidden" id="providers"><h2>Anbieter</h2>
 <div class="provider"><div><b>Pornhub</b><div class="note">Wiedergabe nur über erlaubte offizielle Einbettungen</div></div><a href="https://www.pornhub.com/" target="_blank" rel="noopener">Website öffnen ↗</a></div>
@@ -51,15 +51,13 @@ footer{padding:30px 20px;color:var(--muted);text-align:center;font-size:12px}
 </main><footer>moche.hub · Demo-Frontend · Keine Videos werden ohne gültige Quellen automatisch geladen.</footer>
 <script>
 const KEY='mochehub_videos_v2', FAV='mochehub_favs_v2';
-let videos=JSON.parse(localStorage.getItem(KEY)||'[]'), favs=JSON.parse(localStorage.getItem(FAV)||'[]'), filter='all';
+let videos=JSON.parse(localStorage.getItem(KEY)||'[]').filter(v=>v.id!=='moche-player-test' && /\.(mp4|webm|ogg)(\?.*)?$/i.test(v.file||v.embed||'')), favs=JSON.parse(localStorage.getItem(FAV)||'[]'), filter='all';
 let apiVideos=[];
-const PLAYER_TEST={id:'moche-player-test',title:'Player-Testvideo (kein Erwachseneninhalt)',embed:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',source:'https://interactive-examples.mdn.mozilla.net/',provider:'moche.hub Demo',category:'Neu'};
-if(!videos.some(v=>v.id===PLAYER_TEST.id)) videos.unshift(PLAYER_TEST);
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem(KEY,JSON.stringify(videos));localStorage.setItem(FAV,JSON.stringify(favs))}
 function safeUrl(s){try{let u=new URL(s);return ['https:'].includes(u.protocol)}catch{return false}}
 function render(){
- const combined=[...apiVideos,...videos.filter(v=>v.id!=='moche-player-test')];
+ const combined=[...apiVideos,...videos];
  let q=$('q').value.toLowerCase(), list=combined.filter(v=>(v.title+' '+(v.category||'')+' '+(v.provider||'')).toLowerCase().includes(q));
  if(filter==='trending')list=list.filter(v=>v.category==='Trending'); if(filter==='new')list=list.filter(v=>v.category==='Neu'); if(filter==='favorites')list=list.filter(v=>favs.includes(v.id));
  $('grid').innerHTML=''; $('empty').classList.toggle('hidden',list.length>0);
@@ -69,13 +67,31 @@ function render(){
 }
 function play(v){$('watch').classList.remove('hidden');$('playingTitle').textContent=v.title;const source=v.source||('https://rule34.xxx/index.php?page=post&s=view&id='+encodeURIComponent(v.postId||''));$('playingSource').textContent='Originalquelle: ';const a=document.createElement('a');a.href=source;a.target='_blank';a.rel='noopener';a.textContent='Anbieter öffnen ↗';$('playingSource').append(a);let p=$('player');p.innerHTML='';
  const media=v.file||v.embed;
- if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(media)){let u=document.createElement('video');u.controls=true;u.playsInline=true;u.preload='metadata';u.src=media;p.append(u)}else{let f=document.createElement('iframe');f.src=media;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';p.append(f)}
+ if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(media)){let u=document.createElement('video');u.controls=true;u.playsInline=true;u.preload='metadata';u.src=media;p.append(u)}else{p.textContent='Diese Quelle ist keine direkte Videodatei. Unterstützt werden MP4, WebM und OGG.'}
  $('watch').scrollIntoView({behavior:'smooth'});
 }
-$('addBtn').onclick=()=>{let title=$('title').value.trim(),embed=$('embed').value.trim(),source=$('source').value.trim();if(!title||!safeUrl(embed)||!safeUrl(source)){alert('Bitte Titel und gültige HTTPS-Embed- sowie Quell-URL eingeben.');return}
+$('addBtn').onclick=()=>{let title=$('title').value.trim(),embed=$('embed').value.trim(),source=$('source').value.trim();if(!title||!safeUrl(embed)||!safeUrl(source)||!/\.(mp4|webm|ogg)(\?.*)?$/i.test(embed)){alert('Bitte Titel sowie eine direkte HTTPS-MP4-, WebM- oder OGG-Datei und die Quell-URL eingeben.');return}
  videos.unshift({id:Date.now(),title,embed,source,provider:$('provider').value,category:$('category').value});save();$('title').value='';$('embed').value='';$('source').value='';filter='all';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));render();alert('Video gespeichert. Ob es abspielbar ist, hängt von der Quelle ab.')};
-async function loadRule34(){const status=$('apiStatus');status.textContent='Rule34 wird abgefragt …';try{const response=await fetch('/api/rule34?tags=video',{headers:{'accept':'application/json'}});const payload=await response.json();if(!response.ok)throw new Error(payload.error||('HTTP '+response.status));const rows=Array.isArray(payload)?payload:(Array.isArray(payload.videos)?payload.videos:[]);apiVideos=rows.map((item,i)=>{const file=item.file||item.file_url||item.embed||'';const id=String(item.id||('api-'+i));return {id:'rule34-'+id,postId:id,title:item.title||('Rule34 Video #'+id),file,embed:file,source:item.source||('https://rule34.xxx/index.php?page=post&s=view&id='+encodeURIComponent(id)),provider:'Rule34',category:'Neu'};}).filter(v=>v.file&&/\.(mp4|webm|ogg)(\?.*)?$/i.test(v.file));status.textContent=apiVideos.length?apiVideos.length+' abspielbare Videos von Rule34 geladen.':'API erreichbar, aber keine direkten MP4/WebM-Videos gefunden.';render()}catch(error){status.textContent='Fehler beim Laden der Rule34-API: '+error.message+' — Prüfe /api/rule34.';render()}}
-$('searchBtn').onclick=render;$('q').oninput=render;$('closePlayer').onclick=()=>{$('watch').classList.add('hidden');$('player').innerHTML=''};
+async function loadRule34(){
+ const status=$('apiStatus');status.textContent='Rule34 wird abgefragt …';
+ try{
+  const tags=$('q').value.trim() || 'webm';
+  const response=await fetch('/api/rule34?tags='+encodeURIComponent(tags),{headers:{'accept':'application/json'}});
+  const payload=await response.json();
+  if(!response.ok)throw new Error(payload.error||('HTTP '+response.status));
+  const rows=Array.isArray(payload.posts)?payload.posts:(Array.isArray(payload)?payload:[]);
+  apiVideos=rows.map(item=>{
+   const id=String(item.id||'');
+   const file=item.file_url||item.file||'';
+   const preview=item.preview_url||item.sample_url||'';
+   const title=(item.tags||'').split(' ').filter(Boolean).slice(0,6).join(' ')||('Rule34 Post #'+id);
+   return {id:'rule34-'+id,postId:id,title,file,embed:file,preview,source:'https://rule34.xxx/index.php?page=post&s=view&id='+encodeURIComponent(id),provider:'Rule34',category:'Neu'};
+  }).filter(v=>v.postId&&v.file&&/\.(mp4|webm|ogg)(\?.*)?$/i.test(v.file));
+  status.textContent=apiVideos.length?apiVideos.length+' abspielbare Videos von Rule34 geladen.':(payload.message||'Keine direkten Videodateien gefunden. Suche z. B. nach webm oder mp4.');
+  render();
+ }catch(error){status.textContent='Fehler beim Laden der Rule34-API: '+error.message;render()}
+}
+$('searchBtn').onclick=()=>loadRule34();$('q').onkeydown=e=>{if(e.key==='Enter')loadRule34()};$('closePlayer').onclick=()=>{$('watch').classList.add('hidden');$('player').innerHTML=''};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));$('providers').classList.toggle('hidden',filter!=='providers');$('videos').classList.toggle('hidden',filter==='providers');$('add').classList.toggle('hidden',filter==='providers');if(filter!=='providers')render()});
 $('enter').onclick=()=>{$('age').classList.add('hidden');localStorage.setItem('moche_age_ok','1')};$('leave').onclick=()=>{document.body.innerHTML='<main><h2>Zugriff beendet.</h2></main>'};if(localStorage.getItem('moche_age_ok')==='1')$('age').classList.add('hidden');
 render();
